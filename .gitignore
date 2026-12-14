@@ -1,0 +1,9 @@
+# Godot 4
+.godot/
+/android/
+*.tmp
+.godot_path.txt
+
+# Godot engine (unpacked by launcher\godot.cmd)
+engine/*.exe
+import_log.txt

@@ -1,0 +1,126 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_player"]
+[ext_resource type="Script" path="res://scripts/player/sentinel_body.gd" id="2_body"]
+[ext_resource type="Script" path="res://scripts/player/sentinel_viewmodel.gd" id="3_viewmodel"]
+[ext_resource type="Script" path="res://scripts/weapons/gauntlet.gd" id="4_gauntlet"]
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="5_hud"]
+[ext_resource type="Script" path="res://scripts/weapons/magnetize.gd" id="6_magnetize"]
+[ext_resource type="Script" path="res://scripts/progression/progression.gd" id="7_progression"]
+[ext_resource type="Script" path="res://scripts/weapons/tether.gd" id="8_tether"]
+[ext_resource type="Script" path="res://scripts/weapons/magnet_kunai.gd" id="9_kunai"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.4
+height = 1.8
+
+[node name="Player" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_player")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="Body" type="Node3D" parent="."]
+script = ExtResource("2_body")
+
+[node name="RimLight" type="OmniLight3D" parent="."]
+position = Vector3(0, 2.4, 1.2)
+light_color = Color(0.75, 0.6, 1, 1)
+light_energy = 0.8
+omni_range = 5.0
+
+[node name="Gauntlet" type="Node" parent="."]
+script = ExtResource("4_gauntlet")
+
+[node name="Magnetize" type="Node" parent="."]
+script = ExtResource("6_magnetize")
+
+[node name="Tether" type="Node" parent="."]
+script = ExtResource("8_tether")
+
+[node name="Kunai" type="Node" parent="."]
+script = ExtResource("9_kunai")
+
+[node name="Progression" type="Node" parent="."]
+script = ExtResource("7_progression")
+
+[node name="Head" type="Node3D" parent="."]
+position = Vector3(0, 1.65, 0)
+
+[node name="CameraArm" type="SpringArm3D" parent="Head"]
+collision_mask = 1
+spring_length = 0.0
+margin = 0.2
+
+[node name="Camera3D" type="Camera3D" parent="Head/CameraArm"]
+current = true
+fov = 85.0
+near = 0.03
+
+[node name="Viewmodel" type="Node3D" parent="Head/CameraArm/Camera3D"]
+script = ExtResource("3_viewmodel")
+
+[node name="InteractRay" type="RayCast3D" parent="Head"]
+target_position = Vector3(0, 0, -3.5)
+collide_with_areas = true
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Root" type="Control" parent="HUD"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("5_hud")
+
+[node name="Crosshair" type="ColorRect" parent="HUD/Root"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -3.0
+offset_top = -3.0
+offset_right = 3.0
+offset_bottom = 3.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0.85)
+
+[node name="Prompt" type="Label" parent="HUD/Root"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = 40.0
+offset_right = 200.0
+offset_bottom = 75.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+
+[node name="Controls" type="Label" parent="HUD/Root"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 1100.0
+offset_bottom = 40.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.75)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 16
+text = "WASD move   Space jump (also off walls)   Mouse side buttons: front sprint, back crouch/slide   LMB fire   RMB kunai (all 3 out: RMB pulls them together)   E tether   R magnetize (R again to detonate)   F use   V 1st/3rd person   Esc pause"

@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/drone.gd" id="1_drone"]
+[ext_resource type="PackedScene" path="res://assets/kenney/enemy-flying.glb" id="2_model"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_drone"]
+radius = 0.7
+
+[node name="Drone" type="CharacterBody3D" groups=["enemies"]]
+collision_layer = 4
+collision_mask = 7
+motion_mode = 1
+script = ExtResource("1_drone")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.6, 0)
+shape = SubResource("SphereShape3D_drone")
+
+[node name="Model" parent="." instance=ExtResource("2_model")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)

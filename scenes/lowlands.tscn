@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/stages/lowlands/lowlands_run.gd" id="1_run"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
+[ext_resource type="Script" path="res://scripts/stages/open_director.gd" id="3_director"]
+[ext_resource type="Script" path="res://scripts/ui/run_hud.gd" id="4_hud"]
+
+[node name="LowlandsRun" type="Node3D"]
+script = ExtResource("1_run")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+
+[node name="Director" type="Node" parent="."]
+script = ExtResource("3_director")
+
+[node name="RunHUD" type="CanvasLayer" parent="."]
+
+[node name="Root" type="Control" parent="RunHUD"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("4_hud")

@@ -1,0 +1,38 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/door.gd" id="1_door"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_panel"]
+size = Vector3(4, 5, 0.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_zone"]
+size = Vector3(4, 5, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_panel"]
+size = Vector3(4, 5, 0.4)
+
+[node name="Door" type="Node3D"]
+script = ExtResource("1_door")
+
+[node name="Panel" type="AnimatableBody3D" parent="."]
+
+[node name="Collision" type="CollisionShape3D" parent="Panel"]
+position = Vector3(0, 2.5, 0)
+shape = SubResource("BoxShape3D_panel")
+
+[node name="Mesh" type="MeshInstance3D" parent="Panel"]
+position = Vector3(0, 2.5, 0)
+mesh = SubResource("BoxMesh_panel")
+
+[node name="Sign" type="Label3D" parent="."]
+position = Vector3(0, 6, 0.6)
+text = "NORTH"
+font_size = 96
+outline_size = 24
+
+[node name="InteractZone" type="Area3D" parent="."]
+monitoring = false
+
+[node name="Collision" type="CollisionShape3D" parent="InteractZone"]
+position = Vector3(0, 2.5, 0)
+shape = SubResource("BoxShape3D_zone")

@@ -1,0 +1,2 @@
+Textures: ambientCG (ambientcg.com), CC0 1.0.
+Models: Poly Haven (polyhaven.com), CC0 1.0.
